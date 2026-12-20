@@ -33,8 +33,11 @@
             flex-direction: column;
             background-image: radial-gradient(rgba(0, 255, 204, 0.04) 1px, transparent 0);
             background-size: 24px 24px;
-            selection-background-color: var(--neon);
-            selection-color: #000;
+        }
+
+        ::selection {
+            background-color: var(--neon);
+            color: #000;
         }
 
         header {
@@ -169,7 +172,6 @@
             background: linear-gradient(135deg, var(--neon), var(--blue), var(--purple));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
         }
 
         .hero p {
@@ -246,7 +248,7 @@
             border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 32px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         /* Terminal Section */
@@ -322,6 +324,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            white-space: pre-wrap;
         }
 
         .terminal-input-area {
@@ -387,7 +390,7 @@
             gap: 30px;
         }
 
-        @media(max-width: 900px) {
+        @media (max-width: 900px) {
             .about-grid {
                 grid-template-columns: 1fr;
             }
@@ -420,7 +423,7 @@
             font-family: var(--font-mono);
         }
 
-        @media(max-width: 600px) {
+        @media (max-width: 600px) {
             .stats-grid {
                 grid-template-columns: 1fr;
             }
@@ -633,7 +636,7 @@
             gap: 16px;
         }
 
-        @media(max-width: 600px) {
+        @media (max-width: 600px) {
             .form-row {
                 grid-template-columns: 1fr;
             }
@@ -684,6 +687,13 @@
             gap: 10px;
         }
 
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .msg-author {
             color: var(--neon);
             font-weight: 700;
@@ -717,6 +727,7 @@
             color: var(--text-muted);
             cursor: pointer;
             font-size: 12px;
+            font-family: var(--font-mono);
             transition: color 0.2s;
         }
 
@@ -754,7 +765,7 @@
             gap: 6px;
         }
 
-        @media(max-width: 768px) {
+        @media (max-width: 768px) {
             nav {
                 display: none;
             }
@@ -773,7 +784,7 @@
                     <span class="logo-subtitle">Программная Инженерия</span>
                 </div>
             </div>
-            
+
             <nav>
                 <ul>
                     <li><a href="#about">О группе</a></li>
@@ -843,6 +854,7 @@
                 <button class="t-btn" onclick="runCommand('stack')">stack</button>
                 <button class="t-btn" onclick="runCommand('os')">os</button>
                 <button class="t-btn" onclick="runCommand('quote')">quote</button>
+                <button class="t-btn" onclick="runCommand('uptime')">uptime</button>
                 <button class="t-btn danger" onclick="runCommand('clear')">clear</button>
             </div>
         </section>
@@ -875,7 +887,7 @@
                     <ul class="goals-list">
                         <li>Успешная защита курсовых проектов</li>
                         <li>Освоение алгоритмических паттернов</li>
-                        <li>Командная разработка на Git & CI/CD</li>
+                        <li>Командная разработка на Git &amp; CI/CD</li>
                         <li>Настройка серверной инфраструктуры</li>
                     </ul>
                 </div>
@@ -894,17 +906,15 @@
                     <p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">Актуальное расписание лекций и лабораторных</p>
                 </div>
                 <div class="day-tabs">
-                    <button class="day-btn active" onclick="switchDay('mon')">Пн</button>
-                    <button class="day-btn" onclick="switchDay('tue')">Вт</button>
-                    <button class="day-btn" onclick="switchDay('wed')">Ср</button>
-                    <button class="day-btn" onclick="switchDay('thu')">Чт</button>
-                    <button class="day-btn" onclick="switchDay('fri')">Пт</button>
+                    <button class="day-btn active" data-day="mon" onclick="switchDay('mon')">Пн</button>
+                    <button class="day-btn" data-day="tue" onclick="switchDay('tue')">Вт</button>
+                    <button class="day-btn" data-day="wed" onclick="switchDay('wed')">Ср</button>
+                    <button class="day-btn" data-day="thu" onclick="switchDay('thu')">Чт</button>
+                    <button class="day-btn" data-day="fri" onclick="switchDay('fri')">Пт</button>
                 </div>
             </div>
 
-            <div id="schedule-content" class="schedule-list">
-                <!-- Populated via JS -->
-            </div>
+            <div id="schedule-content" class="schedule-list"></div>
         </section>
 
         <!-- Tech Stack -->
@@ -929,7 +939,7 @@
 
             <div class="stack-card">
                 <div class="stack-icon" style="background:rgba(147,51,234,0.1); color:#c084fc;">⚡</div>
-                <h4>Робототехника & IoT</h4>
+                <h4>Робототехника &amp; IoT</h4>
                 <p>Arduino, Webots, Tinkercad Circuits, TRIK Studio</p>
                 <div class="tags">
                     <span class="tag" style="color:#c084fc">Arduino</span><span class="tag" style="color:#c084fc">Webots</span><span class="tag" style="color:#c084fc">Tinkercad</span>
@@ -969,9 +979,7 @@
                 </div>
             </form>
 
-            <div id="messages-container" class="messages-container">
-                <!-- Populated via JS -->
-            </div>
+            <div id="messages-container" class="messages-container"></div>
         </section>
 
     </main>
@@ -1001,8 +1009,9 @@
             uptime: `Группа 12-24 ПИ функционирует: 3 года упорного труда и успешных компиляций.`
         };
 
-        function appendToTerminal(text) {
+        function appendToTerminal(text, color = '') {
             const div = document.createElement('div');
+            if (color) div.style.color = color;
             div.textContent = text;
             terminalOutput.appendChild(div);
             terminalOutput.scrollTop = terminalOutput.scrollHeight;
@@ -1010,156 +1019,186 @@
 
         function runCommand(cmd) {
             const cleanCmd = cmd.trim().toLowerCase();
-            appendToTerminal(`> pi1224@node:~$ ${cleanCmd}`);
-            
+            if (!cleanCmd) return;
+
+            appendToTerminal(`pi1224@node:~$ ${cmd}`, 'var(--neon)');
+
             if (cleanCmd === 'clear') {
                 terminalOutput.innerHTML = '';
                 return;
             }
 
-            if (commands[cleanCmd]) {
+            if (Object.prototype.hasOwnProperty.call(commands, cleanCmd)) {
                 appendToTerminal(commands[cleanCmd]);
-            } else if (cleanCmd !== '') {
-                appendToTerminal(`Команда не найдена: ${cleanCmd}. Введите 'help' для справки.`);
+            } else {
+                appendToTerminal(`bash: ${cleanCmd}: команда не найдена. Введите help.`, '#ff5f56');
             }
         }
 
-        terminalInput.addEventListener('keypress', function(e) {
+        terminalInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
-                runCommand(terminalInput.value);
+                const value = terminalInput.value;
                 terminalInput.value = '';
+                runCommand(value);
             }
         });
 
-        // Schedule Data & Logic
+        // Schedule Logic
         const scheduleData = {
             mon: [
-                { time: '08:30 - 10:00', title: 'Архитектура программного обеспечения', room: 'Ауд. 402', type: 'Лекция' },
-                { time: '10:15 - 11:45', title: 'Объектно-ориентированное проектирование (C++)', room: 'Лаб. 210', type: 'Практика' },
-                { time: '12:00 - 13:30', title: 'Базы данных и SQL', room: 'Ауд. 315', type: 'Лекция' }
+                { time: '09:00–10:35', title: 'Архитектура программных систем', room: 'Ауд. 304', type: 'Лекция' },
+                { time: '10:50–12:25', title: 'Системное программирование (C++ / Qt)', room: 'Лаб. 212', type: 'Лабораторная' },
+                { time: '13:00–14:35', title: 'Администрирование Linux и сетей', room: 'Лаб. 108', type: 'Практика' }
             ],
             tue: [
-                { time: '08:30 - 10:00', title: 'Системное администрирование Linux', room: 'Лаб. 212', type: 'Практика' },
-                { time: '10:15 - 11:45', title: 'Сети и телекоммуникации', room: 'Ауд. 308', type: 'Лекция' },
-                { time: '12:00 - 13:30', title: 'Алгоритмы и структуры данных', room: 'Ауд. 402', type: 'Лекция' }
+                { time: '09:00–10:35', title: 'Базы данных и проектирование хранилищ', room: 'Ауд. 301', type: 'Лекция' },
+                { time: '10:50–12:25', title: 'Алгоритмы и структуры данных', room: 'Лаб. 212', type: 'Практика' }
             ],
             wed: [
-                { time: '08:30 - 10:00', title: 'Веб-разработка (Frontend / Backend)', room: 'Лаб. 210', type: 'Практика' },
-                { time: '10:15 - 11:45', title: 'Низкоуровневое программирование (Assembly)', room: 'Лаб. 212', type: 'Практика' },
-                { time: '12:00 - 13:30', title: 'Информационная безопасность', room: 'Ауд. 305', type: 'Лекция' }
+                { time: '10:50–12:25', title: 'Встраиваемые системы и робототехника', room: 'Лаб. 115', type: 'Лабораторная' },
+                { time: '13:00–14:35', title: 'Командная разработка и CI/CD', room: 'Лаб. 204', type: 'Семинар' }
             ],
             thu: [
-                { time: '08:30 - 10:00', title: 'Разработка мобильных приложений (Kotlin)', room: 'Лаб. 210', type: 'Практика' },
-                { time: '10:15 - 11:45', title: 'Робототехника и микроконтроллеры', room: 'Лаб. 104', type: 'Практика' },
-                { time: '12:00 - 13:30', title: 'Тестирование и верификация ПО', room: 'Ауд. 402', type: 'Лекция' }
+                { time: '09:00–10:35', title: 'Проектный практикум (Python / Web)', room: 'Лаб. 212', type: 'Практика' },
+                { time: '10:50–12:25', title: 'Информационная безопасность', room: 'Ауд. 402', type: 'Лекция' }
             ],
             fri: [
-                { time: '08:30 - 10:00', title: 'Управление IT-проектами (Agile/Scrum)', room: 'Ауд. 315', type: 'Лекция' },
-                { time: '10:15 - 11:45', title: 'Командный курсовой проект (DevOps / Git)', room: 'Лаб. 212', type: 'Практика' },
-                { time: '12:00 - 13:30', title: 'Консультации по дипломным работам', room: 'Ауд. 402', type: 'Семинар' }
+                { time: '09:00–10:35', title: 'Консультации по курсовым проектам', room: 'Каф. ПИ', type: 'Консультация' },
+                { time: '10:50–12:25', title: 'Code Review и разбор задач', room: 'Лаб. 204', type: 'Практика' }
             ]
         };
 
+        const scheduleContent = document.getElementById('schedule-content');
+
         function switchDay(day) {
-            document.querySelectorAll('.day-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('.day-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.day === day);
+            });
 
-            const container = document.getElementById('schedule-content');
-            container.innerHTML = '';
-
-            scheduleData[day].forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'schedule-item';
-                div.innerHTML = `
-                    <div style="display:flex; align-items:center; gap:16px;">
-                        <div class="sch-time">${item.time}</div>
-                        <div>
-                            <div class="sch-title">${item.title}</div>
-                            <div class="sch-room">${item.room}</div>
-                        </div>
+            const items = scheduleData[day] || [];
+            scheduleContent.innerHTML = items.map((item) => `
+                <div class="schedule-item">
+                    <div>
+                        <span class="sch-time">${item.time}</span>
+                    </div>
+                    <div style="flex:1; min-width:200px;">
+                        <div class="sch-title">${item.title}</div>
+                        <div class="sch-room">${item.room}</div>
                     </div>
                     <div class="sch-type">${item.type}</div>
-                `;
-                container.appendChild(div);
-            });
+                </div>
+            `).join('');
         }
 
+        switchDay('mon');
+
         // Message Board Logic
+        const STORAGE_KEY = 'pi1224_board_notes_v1';
         const boardForm = document.getElementById('board-form');
         const authorInput = document.getElementById('author-input');
         const tagInput = document.getElementById('tag-input');
         const messageInput = document.getElementById('message-input');
         const messagesContainer = document.getElementById('messages-container');
 
-        let messages = JSON.parse(localStorage.getItem('pi1224_messages')) || [
-            { author: 'Староста', tag: 'Объявление', text: 'Не забываем сдавать лабораторные работы по C++ до пятницы!', date: '09.10.2026, 14:00' },
-            { author: 'Борис Юрьевич', tag: 'Учеба', text: 'Готовимся к защите курсовых проектов. Проверьте репозитории на GitHub.', date: '08.10.2026, 10:30' }
+        const defaultNotes = [
+            {
+                id: 'seed-1',
+                author: 'Староста 12-24 ПИ',
+                tag: 'Объявление',
+                text: 'Не забываем залить отчёты по лабораторным в репозиторий до конца недели.',
+                date: '20.12.2026'
+            }
         ];
 
-        function saveMessages() {
-            localStorage.setItem('pi1224_messages', JSON.stringify(messages));
+        function loadNotes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return defaultNotes;
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : defaultNotes;
+            } catch {
+                return defaultNotes;
+            }
         }
 
-        function loadMessages() {
-            messagesContainer.innerHTML = '';
-            if (messages.length === 0) {
-                messagesContainer.innerHTML = '<div style="color:var(--text-muted); text-align:center; padding:20px;">Пока нет заметок. Будьте первыми!</div>';
+        function saveNotes(notes) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        }
+
+        function renderNotes() {
+            const notes = loadNotes();
+            if (!notes.length) {
+                messagesContainer.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Заметок пока нет — добавьте первую выше.</div>';
                 return;
             }
 
-            messages.forEach((msg, index) => {
+            messagesContainer.innerHTML = '';
+            notes.forEach((note) => {
                 const card = document.createElement('div');
                 card.className = 'message-card';
-                card.innerHTML = `
-                    <div class="message-header">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <span class="msg-author">${escapeHtml(msg.author)}</span>
-                            <span class="msg-tag">${escapeHtml(msg.tag)}</span>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:12px;">
-                            <span class="msg-date">${escapeHtml(msg.date)}</span>
-                            <button class="delete-btn" onclick="deleteMessage(${index})">✕ Удалиь</button>
-                        </div>
-                    </div>
-                    <div class="msg-text">${escapeHtml(msg.text)}</div>
-                `;
+
+                const header = document.createElement('div');
+                header.className = 'message-header';
+
+                const meta = document.createElement('div');
+                meta.className = 'msg-meta';
+
+                const authorEl = document.createElement('span');
+                authorEl.className = 'msg-author';
+                authorEl.textContent = note.author;
+
+                const tagEl = document.createElement('span');
+                tagEl.className = 'msg-tag';
+                tagEl.textContent = note.tag;
+
+                const dateEl = document.createElement('span');
+                dateEl.className = 'msg-date';
+                dateEl.textContent = note.date;
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = '✕ удалить';
+                delBtn.addEventListener('click', () => {
+                    const next = loadNotes().filter((item) => item.id !== note.id);
+                    saveNotes(next);
+                    renderNotes();
+                });
+
+                meta.append(authorEl, tagEl, dateEl);
+                header.append(meta, delBtn);
+
+                const textEl = document.createElement('div');
+                textEl.className = 'msg-text';
+                textEl.textContent = note.text;
+
+                card.append(header, textEl);
                 messagesContainer.appendChild(card);
             });
         }
 
         boardForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const now = new Date();
-            const dateStr = now.toLocaleDateString('ru-RU') + ', ' + now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            
-            messages.unshift({
-                author: authorInput.value,
-                tag: tagInput.value,
-                text: messageInput.value,
-                date: dateStr
+            const author = authorInput.value.trim();
+            const tag = tagInput.value;
+            const text = messageInput.value.trim();
+            if (!author || !text) return;
+
+            const notes = loadNotes();
+            notes.unshift({
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                author,
+                tag,
+                text,
+                date: new Date().toLocaleDateString('ru-RU')
             });
 
-            saveMessages();
-            loadMessages();
+            saveNotes(notes);
+            renderNotes();
             messageInput.value = '';
         });
 
-        function deleteMessage(index) {
-            messages.splice(index, 1);
-            saveMessages();
-            loadMessages();
-        }
-
-        function escapeHtml(text) {
-            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-            return text.replace(/[&<>"']/g, m => map[m]);
-        }
-
-        // Init
-        document.addEventListener('DOMContentLoaded', () => {
-            switchDay('mon');
-            loadMessages();
-        });
+        renderNotes();
     </script>
 </body>
 </html>
