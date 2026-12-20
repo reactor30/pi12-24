@@ -774,7 +774,6 @@
 </head>
 <body>
 
-    <!-- Header -->
     <header>
         <div class="container nav-container">
             <div class="logo-box">
@@ -802,7 +801,6 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero container">
         <div class="hero-tag">
             <span>⚡ Группа разработки программного обеспечения</span>
@@ -815,10 +813,7 @@
         </div>
     </section>
 
-    <!-- Main Content -->
     <main>
-
-        <!-- Terminal Section -->
         <section id="terminal" class="terminal-section">
             <div class="section-header">
                 <h2>Интерактивная консоль 12-24 ПИ</h2>
@@ -859,7 +854,6 @@
             </div>
         </section>
 
-        <!-- About & Goals -->
         <section id="about" class="about-grid">
             <div class="card about-text">
                 <h3>О нашей группе</h3>
@@ -898,7 +892,6 @@
             </div>
         </section>
 
-        <!-- Schedule Section -->
         <section id="schedule" class="card">
             <div class="schedule-header">
                 <div>
@@ -917,7 +910,6 @@
             <div id="schedule-content" class="schedule-list"></div>
         </section>
 
-        <!-- Tech Stack -->
         <section id="stack" class="stack-grid">
             <div class="stack-card">
                 <div class="stack-icon">&lt;/&gt;</div>
@@ -956,7 +948,6 @@
             </div>
         </section>
 
-        <!-- Message Board -->
         <section id="board" class="card">
             <div style="margin-bottom:24px;">
                 <h2 style="font-family:var(--font-mono); font-size:22px; margin-bottom:4px;">Доска заметок и объявлений</h2>
@@ -965,7 +956,7 @@
 
             <form id="board-form" class="board-form">
                 <div class="form-row">
-                    <input type="text" id="author-input" placeholder="Ваше имя / ник" required>
+                    <input type="text" id="author-input" placeholder="Ваше имя / Reactor30" required>
                     <select id="tag-input">
                         <option value="Объявление">🔔 Объявление</option>
                         <option value="Учеба">📚 Учеба</option>
@@ -973,7 +964,7 @@
                         <option value="Юмор">☕ Юмор</option>
                     </select>
                 </div>
-                <textarea id="message-input" placeholder="Текст заметки или объявления..." required></textarea>
+                <textarea id="message-input" placeholder="Всем привет. Добро пожаловать на портал нашей группы.Ссылка на нашу болталку в МАКС https://max.ru/join/bIrJjOPBwBYrEkfOPtL0ZLbej9anax1ypIPlw0ptjpg" required></textarea>
                 <div style="display:flex; justify-content:flex-end;">
                     <button type="submit" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Опубликовать</button>
                 </div>
@@ -981,10 +972,8 @@
 
             <div id="messages-container" class="messages-container"></div>
         </section>
-
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div>© 2026 Группа <span style="color:var(--neon)">12-24 ПИ</span>. Программная Инженерия.</div>
@@ -994,9 +983,7 @@
         </div>
     </footer>
 
-    <!-- JavaScript Logic -->
     <script>
-        // Terminal Logic
         const terminalOutput = document.getElementById('terminal-output');
         const terminalInput = document.getElementById('terminal-input');
 
@@ -1043,29 +1030,12 @@
             }
         });
 
-        // Schedule Logic
         const scheduleData = {
-            mon: [
-                { time: '09:00–10:35', title: 'Архитектура программных систем', room: 'Ауд. 304', type: 'Лекция' },
-                { time: '10:50–12:25', title: 'Системное программирование (C++ / Qt)', room: 'Лаб. 212', type: 'Лабораторная' },
-                { time: '13:00–14:35', title: 'Администрирование Linux и сетей', room: 'Лаб. 108', type: 'Практика' }
-            ],
-            tue: [
-                { time: '09:00–10:35', title: 'Базы данных и проектирование хранилищ', room: 'Ауд. 301', type: 'Лекция' },
-                { time: '10:50–12:25', title: 'Алгоритмы и структуры данных', room: 'Лаб. 212', type: 'Практика' }
-            ],
-            wed: [
-                { time: '10:50–12:25', title: 'Встраиваемые системы и робототехника', room: 'Лаб. 115', type: 'Лабораторная' },
-                { time: '13:00–14:35', title: 'Командная разработка и CI/CD', room: 'Лаб. 204', type: 'Семинар' }
-            ],
-            thu: [
-                { time: '09:00–10:35', title: 'Проектный практикум (Python / Web)', room: 'Лаб. 212', type: 'Практика' },
-                { time: '10:50–12:25', title: 'Информационная безопасность', room: 'Ауд. 402', type: 'Лекция' }
-            ],
-            fri: [
-                { time: '09:00–10:35', title: 'Консультации по курсовым проектам', room: 'Каф. ПИ', type: 'Консультация' },
-                { time: '10:50–12:25', title: 'Code Review и разбор задач', room: 'Лаб. 204', type: 'Практика' }
-            ]
+            mon: [],
+            tue: [],
+            wed: [],
+            thu: [],
+            fri: []
         };
 
         const scheduleContent = document.getElementById('schedule-content');
@@ -1076,11 +1046,22 @@
             });
 
             const items = scheduleData[day] || [];
+
+            if (!items.length) {
+                scheduleContent.innerHTML = `
+                    <div class="schedule-item" style="justify-content:center; text-align:center; padding:32px 20px;">
+                        <div>
+                            <div class="sch-title" style="color:var(--text-muted);">Расписание пока не добавлено</div>
+                            <div class="sch-room" style="margin-top:6px;">Занятия появятся здесь позже</div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
             scheduleContent.innerHTML = items.map((item) => `
                 <div class="schedule-item">
-                    <div>
-                        <span class="sch-time">${item.time}</span>
-                    </div>
+                    <div><span class="sch-time">${item.time}</span></div>
                     <div style="flex:1; min-width:200px;">
                         <div class="sch-title">${item.title}</div>
                         <div class="sch-room">${item.room}</div>
@@ -1092,7 +1073,6 @@
 
         switchDay('mon');
 
-        // Message Board Logic
         const STORAGE_KEY = 'pi1224_board_notes_v1';
         const boardForm = document.getElementById('board-form');
         const authorInput = document.getElementById('author-input');
