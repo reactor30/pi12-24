@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>12-24 ПИ | Программная Инженерия</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #0a0f1d;
@@ -24,6 +27,10 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: var(--font-sans);
             background-color: var(--bg-color);
@@ -31,8 +38,49 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-image: radial-gradient(rgba(0, 255, 204, 0.04) 1px, transparent 0);
-            background-size: 24px 24px;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(147, 51, 234, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(0, 255, 204, 0.08) 0%, transparent 40%),
+                linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0% 0%, 100% 100%, 0 0, 0 0; }
+            100% { background-position: 0% 10%, 100% 90%, 0 0, 0 0; }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon);
         }
 
         ::selection {
@@ -44,9 +92,10 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(10, 15, 29, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
+            background: rgba(10, 15, 29, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .container {
@@ -80,7 +129,13 @@
             font-family: var(--font-mono);
             font-weight: 700;
             font-size: 18px;
-            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4), inset 0 0 10px rgba(0, 255, 204, 0.2);
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 15px rgba(0, 255, 204, 0.3), inset 0 0 5px rgba(0, 255, 204, 0.1); }
+            to { box-shadow: 0 0 25px rgba(0, 255, 204, 0.6), inset 0 0 15px rgba(0, 255, 204, 0.3); }
         }
 
         .logo-text span {
@@ -111,11 +166,28 @@
         nav a {
             color: var(--text-main);
             text-decoration: none;
-            transition: color 0.2s;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--neon);
         }
 
         nav a:hover {
             color: var(--neon);
+        }
+
+        nav a:hover::after {
+            width: 100%;
         }
 
         .status-badge {
@@ -123,11 +195,12 @@
             align-items: center;
             gap: 8px;
             padding: 6px 12px;
-            background: var(--card-color);
+            background: rgba(17, 25, 45, 0.6);
             border: 1px solid var(--border-color);
             border-radius: 20px;
             font-family: var(--font-mono);
             font-size: 12px;
+            backdrop-filter: blur(4px);
         }
 
         .status-dot {
@@ -136,11 +209,16 @@
             background-color: #10b981;
             border-radius: 50%;
             box-shadow: 0 0 8px #10b981;
+            animation: blink 2s infinite;
         }
 
-        /* Hero Section */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
         .hero {
-            padding: 80px 0;
+            padding: 100px 0 80px;
             text-align: center;
             position: relative;
         }
@@ -150,7 +228,7 @@
             align-items: center;
             gap: 8px;
             padding: 6px 16px;
-            background: var(--card-color);
+            background: rgba(17, 25, 45, 0.6);
             border: 1px solid rgba(0, 255, 204, 0.3);
             color: var(--neon);
             border-radius: 20px;
@@ -158,6 +236,7 @@
             font-size: 12px;
             margin-bottom: 24px;
             box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+            backdrop-filter: blur(4px);
         }
 
         h1 {
@@ -169,9 +248,17 @@
         }
 
         h1 span {
-            background: linear-gradient(135deg, var(--neon), var(--blue), var(--purple));
+            background: linear-gradient(135deg, var(--neon), var(--blue), var(--purple), var(--neon));
+            background-size: 300% 300%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .hero p {
@@ -205,7 +292,9 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn-primary {
@@ -215,9 +304,23 @@
             box-shadow: 0 0 20px rgba(0, 255, 204, 0.25);
         }
 
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
         .btn-primary:hover {
             background: #00e6bc;
             transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.4);
         }
 
         .btn-secondary {
@@ -229,9 +332,9 @@
         .btn-secondary:hover {
             border-color: rgba(0, 255, 204, 0.5);
             transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
         }
 
-        /* Main Grid & Cards */
         main {
             max-width: 1200px;
             margin: 0 auto;
@@ -243,15 +346,32 @@
             flex: 1;
         }
 
+        .card, .stack-card, .terminal-box {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card.visible, .stack-card.visible, .terminal-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .card {
-            background: var(--card-color);
+            background: rgba(17, 25, 45, 0.6);
             border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 32px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
         }
 
-        /* Terminal Section */
+        .card:hover, .stack-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 204, 0.1);
+            border-color: rgba(0, 255, 204, 0.4);
+        }
+
         .terminal-section {
             max-width: 900px;
             margin: 0 auto;
@@ -281,6 +401,7 @@
             overflow: hidden;
             border: 1px solid var(--border-color);
             box-shadow: 0 0 25px rgba(0, 255, 204, 0.1);
+            background: #080c16;
         }
 
         .terminal-topbar {
@@ -320,10 +441,10 @@
             overflow-y: auto;
             font-family: var(--font-mono);
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             white-space: pre-wrap;
         }
 
@@ -341,6 +462,7 @@
             color: var(--neon);
             margin-right: 10px;
             font-size: 14px;
+            white-space: nowrap;
         }
 
         .terminal-input {
@@ -351,6 +473,11 @@
             font-size: 14px;
             color: var(--text-main);
             width: 100%;
+            caret-color: var(--neon);
+        }
+
+        .terminal-input::placeholder {
+            color: rgba(148, 163, 184, 0.4);
         }
 
         .terminal-btns {
@@ -376,14 +503,15 @@
         .t-btn:hover {
             border-color: var(--neon);
             color: var(--text-main);
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
         }
 
         .t-btn.danger:hover {
             border-color: #ff5f56;
             color: #ff5f56;
+            box-shadow: 0 0 10px rgba(255, 95, 86, 0.2);
         }
 
-        /* About Grid */
         .about-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -430,10 +558,17 @@
         }
 
         .stat-card {
-            background: var(--bg-color);
+            background: rgba(10, 15, 29, 0.8);
             border: 1px solid var(--border-color);
             padding: 16px;
             border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 255, 204, 0.3);
         }
 
         .stat-value {
@@ -466,12 +601,12 @@
         }
 
         .goals-list li::before {
-            content: "✓";
+            content: "▹";
             color: var(--neon);
             font-weight: 700;
+            font-size: 16px;
         }
 
-        /* Schedule Section */
         .schedule-header {
             display: flex;
             justify-content: space-between;
@@ -490,7 +625,7 @@
         .day-btn {
             padding: 8px 16px;
             border-radius: 8px;
-            background: var(--bg-color);
+            background: rgba(10, 15, 29, 0.8);
             border: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 13px;
@@ -498,11 +633,17 @@
             transition: all 0.2s;
         }
 
+        .day-btn:hover {
+            border-color: rgba(0, 255, 204, 0.3);
+            color: var(--text-main);
+        }
+
         .day-btn.active {
             background: var(--neon);
             color: #000;
             font-weight: 700;
             border-color: var(--neon);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
         }
 
         .schedule-list {
@@ -513,7 +654,7 @@
         }
 
         .schedule-item {
-            background: var(--bg-color);
+            background: rgba(10, 15, 29, 0.6);
             border: 1px solid var(--border-color);
             padding: 16px 20px;
             border-radius: 12px;
@@ -522,11 +663,13 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            transition: border-color 0.2s;
+            transition: all 0.2s;
         }
 
         .schedule-item:hover {
             border-color: rgba(0, 255, 204, 0.4);
+            background: rgba(17, 25, 45, 0.8);
+            transform: translateX(4px);
         }
 
         .sch-time {
@@ -537,6 +680,7 @@
             color: var(--neon);
             font-size: 12px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .sch-title {
@@ -558,9 +702,9 @@
             border-radius: 20px;
             font-size: 12px;
             color: var(--text-muted);
+            white-space: nowrap;
         }
 
-        /* Tech Stack Grid */
         .stack-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -568,15 +712,11 @@
         }
 
         .stack-card {
-            background: var(--card-color);
+            background: rgba(17, 25, 45, 0.6);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 24px;
-            transition: border-color 0.2s;
-        }
-
-        .stack-card:hover {
-            border-color: rgba(0, 255, 204, 0.4);
+            backdrop-filter: blur(10px);
         }
 
         .stack-icon {
@@ -592,6 +732,11 @@
             margin-bottom: 16px;
             font-family: var(--font-mono);
             font-weight: 700;
+            transition: transform 0.3s;
+        }
+
+        .stack-card:hover .stack-icon {
+            transform: scale(1.1) rotate(5deg);
         }
 
         .stack-card h4 {
@@ -616,13 +761,18 @@
 
         .tag {
             padding: 3px 8px;
-            background: var(--bg-color);
+            background: rgba(10, 15, 29, 0.8);
+            border: 1px solid var(--border-color);
             border-radius: 4px;
             font-size: 11px;
             color: var(--neon);
+            transition: all 0.2s;
         }
 
-        /* Board Section */
+        .stack-card:hover .tag {
+            border-color: rgba(0, 255, 204, 0.3);
+        }
+
         .board-form {
             display: flex;
             flex-direction: column;
@@ -643,7 +793,7 @@
         }
 
         input, select, textarea {
-            background: var(--bg-color);
+            background: rgba(10, 15, 29, 0.8);
             border: 1px solid var(--border-color);
             padding: 12px 16px;
             border-radius: 10px;
@@ -651,11 +801,12 @@
             font-size: 14px;
             color: var(--text-main);
             outline: none;
-            transition: border-color 0.2s;
+            transition: all 0.2s;
         }
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--neon);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.15);
         }
 
         textarea {
@@ -671,11 +822,16 @@
         }
 
         .message-card {
-            background: var(--bg-color);
+            background: rgba(10, 15, 29, 0.6);
             border: 1px solid var(--border-color);
             padding: 20px;
             border-radius: 12px;
             position: relative;
+            transition: all 0.2s;
+        }
+
+        .message-card:hover {
+            border-color: rgba(0, 255, 204, 0.3);
         }
 
         .message-header {
@@ -728,14 +884,21 @@
             cursor: pointer;
             font-size: 12px;
             font-family: var(--font-mono);
-            transition: color 0.2s;
+            transition: all 0.2s;
+            opacity: 0;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .message-card:hover .delete-btn {
+            opacity: 1;
         }
 
         .delete-btn:hover {
             color: #ff5f56;
+            background: rgba(255, 95, 86, 0.1);
         }
 
-        /* Footer */
         footer {
             border-top: 1px solid var(--border-color);
             background: rgba(17, 25, 45, 0.5);
@@ -745,6 +908,7 @@
             font-size: 12px;
             color: var(--text-muted);
             margin-top: auto;
+            backdrop-filter: blur(10px);
         }
 
         .footer-content {
@@ -768,6 +932,9 @@
         @media (max-width: 768px) {
             nav {
                 display: none;
+            }
+            .hero {
+                padding: 60px 0 40px;
             }
         }
     </style>
@@ -839,7 +1006,7 @@
 
                 <div class="terminal-input-area">
                     <span class="terminal-prompt">pi1224@node:~$</span>
-                    <input id="terminal-input" type="text" class="terminal-input" placeholder="введите команду (help, members, stack, uptime, clear)..." autofocus>
+                    <input id="terminal-input" type="text" class="terminal-input" placeholder="введите команду (help, members, stack, uptime, clear)..." autofocus autocomplete="off">
                 </div>
             </div>
 
@@ -887,7 +1054,7 @@
                 </div>
                 <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border-color);">
                     <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">Девиз группы:</div>
-                    <div style="font-family:var(--font-mono); font-size:12px; color:var(--neon); margin-top:4px;">"Работает? Не трогай! Написано на C++? Работает идеально."</div>
+                    <div style="font-family:var(--font-mono); font-size:12px; color:var(--neon); margin-top:4px; font-style: italic;">"Работает? Не трогай! Написано на C++? Работает идеально."</div>
                 </div>
             </div>
         </section>
@@ -956,7 +1123,7 @@
 
             <form id="board-form" class="board-form">
                 <div class="form-row">
-                    <input type="text" id="author-input" placeholder="Ваше имя / Reactor30" required>
+                    <input type="text" id="author-input" placeholder="Ваше имя / Reactor30" required autocomplete="off">
                     <select id="tag-input">
                         <option value="Объявление">🔔 Объявление</option>
                         <option value="Учеба">📚 Учеба</option>
@@ -964,7 +1131,7 @@
                         <option value="Юмор">☕ Юмор</option>
                     </select>
                 </div>
-                <textarea id="message-input" placeholder="Всем привет. Добро пожаловать на портал нашей группы.Ссылка на нашу болталку в МАКС https://max.ru/join/bIrJjOPBwBYrEkfOPtL0ZLbej9anax1ypIPlw0ptjpg" required></textarea>
+                <textarea id="message-input" placeholder="Всем привет. Добро пожаловать на портал нашей группы. Ссылка на нашу болталку в МАКС: https://max.ru/join/bIrJjOPBwBYrEkfOPtL0ZLbej9anax1ypIPlw0ptjpg" required></textarea>
                 <div style="display:flex; justify-content:flex-end;">
                     <button type="submit" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Опубликовать</button>
                 </div>
@@ -984,6 +1151,24 @@
     </footer>
 
     <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .stack-card, .terminal-box').forEach(el => {
+            observer.observe(el);
+        });
+
         const terminalOutput = document.getElementById('terminal-output');
         const terminalInput = document.getElementById('terminal-input');
 
@@ -1016,9 +1201,13 @@
             }
 
             if (Object.prototype.hasOwnProperty.call(commands, cleanCmd)) {
-                appendToTerminal(commands[cleanCmd]);
+                setTimeout(() => {
+                    appendToTerminal(commands[cleanCmd]);
+                }, 150);
             } else {
-                appendToTerminal(`bash: ${cleanCmd}: команда не найдена. Введите help.`, '#ff5f56');
+                setTimeout(() => {
+                    appendToTerminal(`bash: ${cleanCmd}: команда не найдена. Введите help.`, '#ff5f56');
+                }, 150);
             }
         }
 
@@ -1030,6 +1219,7 @@
             }
         });
 
+        // Расписание очищено, занятия будут добавлены позже
         const scheduleData = {
             mon: [],
             tue: [],
@@ -1049,10 +1239,10 @@
 
             if (!items.length) {
                 scheduleContent.innerHTML = `
-                    <div class="schedule-item" style="justify-content:center; text-align:center; padding:32px 20px;">
+                    <div class="schedule-item" style="justify-content:center; text-align:center; padding:40px 20px; border-style: dashed; border-color: rgba(0, 255, 204, 0.2);">
                         <div>
-                            <div class="sch-title" style="color:var(--text-muted);">Расписание пока не добавлено</div>
-                            <div class="sch-room" style="margin-top:6px;">Занятия появятся здесь позже</div>
+                            <div class="sch-title" style="color:var(--text-muted); font-size: 16px;">📅 Расписание формируется</div>
+                            <div class="sch-room" style="margin-top:8px; color: var(--neon);">Занятий пока нет, скоро будет доступно</div>
                         </div>
                     </div>
                 `;
@@ -1073,7 +1263,7 @@
 
         switchDay('mon');
 
-        const STORAGE_KEY = 'pi1224_board_notes_v1';
+        const STORAGE_KEY = 'pi1224_board_notes_v2';
         const boardForm = document.getElementById('board-form');
         const authorInput = document.getElementById('author-input');
         const tagInput = document.getElementById('tag-input');
@@ -1085,7 +1275,7 @@
                 id: 'seed-1',
                 author: 'Староста 12-24 ПИ',
                 tag: 'Объявление',
-                text: 'Не забываем залить отчёты по лабораторным в репозиторий до конца недели.',
+                text: '',
                 date: '20.12.2026'
             }
         ];
@@ -1108,7 +1298,7 @@
         function renderNotes() {
             const notes = loadNotes();
             if (!notes.length) {
-                messagesContainer.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Заметок пока нет — добавьте первую выше.</div>';
+                messagesContainer.innerHTML = '<div style="color:var(--text-muted); font-size:13px; text-align:center; padding:20px;">Заметок пока нет — добавьте первую выше.</div>';
                 return;
             }
 
@@ -1138,7 +1328,7 @@
                 const delBtn = document.createElement('button');
                 delBtn.type = 'button';
                 delBtn.className = 'delete-btn';
-                delBtn.textContent = '✕ удалить';
+                delBtn.textContent = '✕ Удалить';
                 delBtn.addEventListener('click', () => {
                     const next = loadNotes().filter((item) => item.id !== note.id);
                     saveNotes(next);
